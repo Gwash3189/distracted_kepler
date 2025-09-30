@@ -34,10 +34,4 @@ dist/
 *.db
 
 # Drizzle
-drizzle/
-.drizzle/
-**/drizzle/**/*.sql
-**/drizzle/meta/
-*.db
-*.db-shm
-*.db-wal
+drizzle/migrations/meta
