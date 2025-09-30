@@ -1,8 +1,16 @@
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
+import * as WebhooksController from './controllers/webhooksController'
+import * as ProcessIncomingWebhooksJob from './jobs/processIncomingWebhooksJob'
+
+// Start background jobs
+ProcessIncomingWebhooksJob.register()
 
 // Set up HTTP server with Hono
 export const app = new Hono()
+
+app.get('/health', (c) => c.json({ status: 'ok' }))
+app.post('/webhook/receive-message', WebhooksController.post)
 
 const server = serve({
   fetch: app.fetch,
