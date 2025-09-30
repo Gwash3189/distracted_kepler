@@ -126,6 +126,8 @@ function applyPriorityRules (message: MessageRow, rules: PriorityRuleRow[]): num
 }
 
 async function detectCategories (message: MessageRow): Promise<Array<CategoryRow & { priorityModifier: PriorityModifierRow | null }>> {
+  // I would have liked to provide a seed file for categories and priority modifiers
+  // but ran out of time.
   const allCategories = await db.query.categories.findMany({
     where: eq(categoriesTable.userId, message.userId),
     with: {
@@ -136,6 +138,9 @@ async function detectCategories (message: MessageRow): Promise<Array<CategoryRow
   const content = message.content.toLowerCase()
   const detectedCategories = []
 
+  // ideally these keywords would come from the database or be user-configurable
+  // but for this exercise we'll hardcode some examples
+  // if they're in the database, we could update them dynamically without a code change
   const categoryKeywords: Record<string, string[]> = {
     urgent: ['urgent', 'asap', 'emergency', 'immediately', 'critical'],
     complaint: ['complaint', 'disappointed', 'frustrated', 'unhappy', 'terrible'],

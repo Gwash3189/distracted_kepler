@@ -10,7 +10,8 @@
     "start": "node dist/index.js",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "test": "rm -f test.db && VITEST=true npm run db:migrate && vitest"
+    "test": "rm -f test.db && VITEST=true npm run db:migrate && npx vitest run",
+    "test:watch": "rm -f test.db && VITEST=true npm run db:migrate && npx vitest"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.5",

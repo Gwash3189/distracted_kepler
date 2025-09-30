@@ -14,7 +14,7 @@ export const ValidWebhookPayload = z.object({
       phoneNumber: z.string().optional(),
       name: z.string().optional()
     }).optional(),
-    source: z.enum(['sms', 'whatsapp', 'slack', 'email']),
+    source: z.enum(['sms', 'whatsapp', 'slack', 'email']), // these should be put somewhere more official
     message: z.string()
   })
 })
