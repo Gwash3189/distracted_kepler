@@ -1,6 +1,8 @@
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 import * as WebhooksController from './controllers/webhooksController'
+import * as MessagesController from './controllers/messagesController'
+import * as ContactsController from './controllers/contactsController'
 import * as ProcessIncomingWebhooksJob from './jobs/processIncomingWebhooksJob'
 
 // Start background jobs
@@ -11,6 +13,9 @@ export const app = new Hono()
 
 app.get('/health', (c) => c.json({ status: 'ok' }))
 app.post('/webhook/receive-message', WebhooksController.post)
+app.get('/:userId/:contactId/messages', MessagesController.get)
+app.get('/:userId/contacts', ContactsController.get)
+app.post('/:userId/contact', ContactsController.post)
 
 const server = serve({
   fetch: app.fetch,
