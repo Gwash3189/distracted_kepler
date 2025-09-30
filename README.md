@@ -1,10 +1,18 @@
 # Priority Message Calculation API
 
-```
-npm install
-npm run dev
+## Requirements
+This project was developed with `node` version `22.20.0` and `npm` version `10.9.3`.
+These can be installed via https://nodejs.org/en or your favourite node version manager.
+
+## Setup
+Once `node` is installed, then run the following command.
+
+```sh
+npm run bootstrap && npm run dev
 ```
 
-```
-open http://localhost:3000
+If the bootstrap command finishes successfully, then you should be able to open the health endpoint
+
+```sh
+open http://localhost:3000/health
 ```
