@@ -6,7 +6,7 @@ import * as ContactsController from './controllers/contactsController'
 import * as ProcessIncomingWebhooksJob from './jobs/processIncomingWebhooksJob'
 import { db } from './db/client'
 
-// Start background jobs
+// Start background job
 ProcessIncomingWebhooksJob.register()
 
 // Set up HTTP server with Hono
@@ -22,6 +22,7 @@ app.get('/health', async (c) => {
 
   return c.json({ status: 'ok' })
 })
+
 app.post('/webhook/receive-message', WebhooksController.post)
 app.get('/:userId/:contactId/messages', MessagesController.get)
 app.get('/:userId/contacts', ContactsController.get)

@@ -13,7 +13,7 @@ export function register (): void {
     job().catch(err => {
       console.error('Error processing incoming webhooks:', err)
     })
-  }, 1000)
+  }, 500)
 }
 
 export async function job (): Promise<void> {
