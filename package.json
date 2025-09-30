@@ -5,7 +5,7 @@
     "clean": "rm -rf node_modules && rm -rf dist; rm -f local.db; rm -f test.db",
     "bootstrap": "npm run clean && npm install && npm run db:migrate && npm run lint && npm run test",
     "dev": "tsx watch src/index.ts",
-    "lint": "ts-standard --fix",
+    "lint": "npx ts-standard --fix",
     "build": "tsc",
     "start": "node dist/index.js",
     "db:generate": "drizzle-kit generate",
